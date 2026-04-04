@@ -898,6 +898,11 @@ The trip will take two days to get there and an additional two days to get back.
         inc.classList.add('page-enter');
         setTimeout(() => { inc.classList.remove('page-enter'); isTransitioning = false; }, 450);
         currentPage = pageName;
+        // Force Facebook section visibility
+const fbSection = document.querySelector('#page-home .home-only');
+if (fbSection) {
+  fbSection.style.display = (pageName === 'home') ? 'block' : 'none';
+}
         const fb = document.querySelector('#page-home iframe');
 if (fb) {
   fb.style.display = (pageName === 'home') ? 'block' : 'none';
