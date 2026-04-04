@@ -26,7 +26,10 @@
       --gold-pale: #fdf6e8;
       --warm-red: #9e4a3a;
     }
-
+/* Fix: prevent Facebook section from appearing on other pages */
+.page:not(.active) .home-only {
+  display: none !important;
+}
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body { font-family: 'DM Sans', -apple-system, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
@@ -486,7 +489,7 @@ The trip will take two days to get there and an additional two days to get back.
     </section>
 
     <!-- Facebook Feed -->
-    <section class="section" style="padding-top:0;">
+    <section class="section home-only" style="padding-top:0;">
       <div class="section-eyebrow reveal">Stay Connected</div>
       <h2 class="section-title reveal">Follow us on Facebook</h2>
       <p class="section-desc reveal">New inventory, sales, and community updates — follow along for the latest.</p>
