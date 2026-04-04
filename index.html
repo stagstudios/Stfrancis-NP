@@ -26,9 +26,13 @@
       --gold-pale: #fdf6e8;
       --warm-red: #9e4a3a;
     }
-/* Fix: prevent Facebook section from appearing on other pages */
-.page:not(.active) .home-only {
-  display: none !important;
+/* Show Facebook ONLY on homepage */
+.home-only {
+  display: none;
+}
+
+#page-home.active .home-only {
+  display: block;
 }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; font-size: 16px; }
@@ -894,6 +898,10 @@ The trip will take two days to get there and an additional two days to get back.
         inc.classList.add('page-enter');
         setTimeout(() => { inc.classList.remove('page-enter'); isTransitioning = false; }, 450);
         currentPage = pageName;
+        const fb = document.querySelector('#page-home iframe');
+if (fb) {
+  fb.style.display = (pageName === 'home') ? 'block' : 'none';
+}
         document.querySelectorAll('.nav-links a[data-page]').forEach(a =>
           a.classList.toggle('active-link', a.dataset.page === pageName)
         );
